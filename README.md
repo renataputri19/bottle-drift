@@ -3,27 +3,21 @@
 Drop plastic bottles anywhere in the ocean and follow where currents and waves carry them, using open data from the
 [Copernicus Marine Service](https://marine.copernicus.eu).
 
-![Five bottles dropped off Florida, 300 days later, spread across the North Atlantic](docs/five-bottles.png)
+**Try it: [renatahenessa.com/data/bottle-drift](https://renatahenessa.com/data/bottle-drift)**
+
+[![Five bottles dropped off Florida, 300 days later, spread across the North Atlantic](docs/five-bottles.png)](https://renatahenessa.com/data/bottle-drift#26,-79.7;28,-79.8;25.5,-79.8;30,-79.5;32,-78)
 
 *Five bottles dropped along the same stretch of coast off Florida, 300 days later.*
 
-## Try it
-
-The data is included, so there is nothing to install or download:
-
-```sh
-python -m http.server 8000 --directory web
-```
-
-Then open http://localhost:8000.
+## Using it
 
 - **Click the ocean** to drop a bottle, and again to add more, up to five. Drag to turn the globe, scroll or pinch to zoom.
 - **The thick line** is the bottle. **The faint lines and dots** are 100 more bottles dropped at the same spot, which
   show how certain that path is.
 - **The address bar** updates with each drop, so a copied link replays the same journeys:
-  - [Five bottles off Florida](http://localhost:8000/#26,-79.7;28,-79.8;25.5,-79.8;30,-79.5;32,-78): two reach England,
+  - [Five bottles off Florida](https://renatahenessa.com/data/bottle-drift#26,-79.7;28,-79.8;25.5,-79.8;30,-79.5;32,-78): two reach England,
     one the Canary Islands, one the Bahamas, and one is still at sea after five years.
-  - [One bottle from Bali](http://localhost:8000/#-9,115): it reaches Madagascar in 250 days.
+  - [One bottle from Bali](https://renatahenessa.com/data/bottle-drift#-9,115): it reaches Madagascar in 250 days.
 
 **To look at the data itself, open [bottle-drift-data.xlsx](bottle-drift-data.xlsx).** It has maps of the currents and
 waves, eight places through the year, every large sea ranked by speed, the Bali journey day by day, and all 8,583 tests
@@ -122,6 +116,16 @@ validation/              compares the simulator with NOAA drifters
 workbook/                writes the Excel file
 tests/                   Python and JavaScript tests
 ```
+
+## Running it on your own computer
+
+The data is included, so the page only needs a local web server. With Python:
+
+```sh
+python -m http.server 8000 --directory web
+```
+
+Then open http://localhost:8000.
 
 ## Rebuilding everything
 
