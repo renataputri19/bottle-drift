@@ -1,0 +1,11 @@
+{
+    "name": "bottle-drift",
+    "description": "Drop plastic bottles in the ocean and follow where currents and waves carry them",
+    "private": true,
+    "type": "module",
+    "engines": { "node": ">=20" },
+    "scripts": {
+        "test": "node --test tests/",
+        "validate": "node validation/validate.js"
+    }
+}

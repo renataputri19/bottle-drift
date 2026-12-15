@@ -1,0 +1,307 @@
+:root {
+    --paper: #f4f0e7;
+    --card: rgba(255, 253, 248, 0.92);
+    --ink: #10262f;
+    --muted: #55676d;
+    --line: rgba(16, 38, 47, 0.14);
+    --coral: #f2553a;
+    --coral-ink: #b9321b;
+    --gap: clamp(14px, 2.4vw, 28px);
+    color-scheme: light;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+[hidden] { display: none !important; }
+
+body {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 16px/1.45 "Bricolage Grotesque", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* Globe */
+
+#globe {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+    touch-action: none;
+    outline: none;
+    opacity: 0;
+    transition: opacity 0.9s;
+}
+
+.is-ready #globe { opacity: 1; }
+#globe.is-turning { cursor: grabbing; }
+
+.crosshair {
+    position: fixed;
+    inset: 50% auto auto 50%;
+    width: 26px;
+    height: 26px;
+    margin: -13px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--coral);
+    pointer-events: none;
+    visibility: hidden;
+}
+
+#globe:focus-visible + .crosshair { visibility: visible; }
+
+.marker {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.marker svg {
+    position: absolute;
+    left: -10px;
+    top: -30px;
+    overflow: visible;
+    transform-origin: 50% 75%;
+    animation: bob 2.8s ease-in-out infinite;
+    filter: drop-shadow(0 2px 3px rgba(3, 25, 38, 0.45));
+}
+
+.marker.is-ashore svg { animation: none; transform: rotate(72deg); }
+
+.bottle-body { fill: #e9fbfb; stroke: #fff; stroke-width: 1.5; }
+.bottle-label, .bottle-cap { fill: var(--bottle); stroke: rgba(16, 38, 47, 0.4); }
+
+/* Numbers only matter once there is something to tell apart */
+.marker-number {
+    position: absolute;
+    left: 10px;
+    top: -2px;
+    min-width: 1.35em;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+}
+body:not(.has-several) .marker-number { display: none; }
+
+@keyframes bob {
+    0%, 100% { transform: rotate(9deg) translateY(0); }
+    50% { transform: rotate(19deg) translateY(-2px); }
+}
+
+/* Text around the globe */
+
+.masthead {
+    position: fixed;
+    top: var(--gap);
+    left: var(--gap);
+    max-width: 17rem;
+    pointer-events: none;
+}
+
+h1 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); font-weight: 650; line-height: 1.05; letter-spacing: -0.02em; }
+.masthead p { margin-top: 0.4rem; color: var(--muted); font-size: 0.95rem; }
+
+.masthead .demo {
+    padding: 0.4rem 0.65rem;
+    border-radius: 8px;
+    background: var(--coral-ink);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.about { position: fixed; top: var(--gap); right: var(--gap); }
+
+.credit {
+    position: fixed;
+    right: var(--gap);
+    bottom: 10px;
+    max-width: 19rem;
+    color: var(--muted);
+    font-size: 0.7rem;
+    line-height: 1.35;
+    text-align: right;
+}
+
+/* Once the globe fills the screen the corner texts need a card behind them */
+.masthead::before, .credit::before {
+    content: "";
+    position: absolute;
+    inset: -10px -14px;
+    z-index: -1;
+    border-radius: 14px;
+    background: var(--card);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.has-backing .masthead::before, .has-backing .credit::before { opacity: 1; }
+
+/* Cards */
+
+.hint, .journey {
+    position: fixed;
+    left: 50%;
+    bottom: var(--gap);
+    transform: translateX(-50%);
+    background: var(--card);
+    box-shadow: 0 1px 0 #fff inset, 0 12px 40px rgba(10, 45, 60, 0.18);
+    backdrop-filter: blur(10px);
+}
+
+.hint {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.55rem 0.55rem 0.55rem 1.2rem;
+    border-radius: 999px;
+    font-weight: 550;
+    white-space: nowrap;
+}
+
+.journey { width: min(25rem, 100vw - 2 * var(--gap)); padding: 1.1rem 1.25rem 1.15rem; border-radius: 20px; }
+.bottles { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line); }
+.chips { display: flex; gap: 0.15rem; }
+.add-more { margin-left: auto; color: var(--muted); font-size: 0.85rem; line-height: 1.25; text-align: right; text-wrap: balance; }
+
+.chip {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 32px;
+    padding: 0 0.6rem 0 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: none;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.chip::before {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border: 1px solid rgba(16, 38, 47, 0.45);
+    border-radius: 50%;
+    background: var(--bottle);
+}
+.chip:hover { border-color: var(--line); }
+.chip[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); }
+.chip.is-finished::before { border-radius: 2px; }
+
+.when { color: var(--muted); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.journey h2 { margin-top: 0.1rem; font-size: 1.4rem; font-weight: 650; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+
+.facts { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 0.75rem; margin-top: 0.85rem; }
+.facts dt { color: var(--muted); font-size: 0.8rem; }
+.facts dd { display: flex; align-items: center; gap: 0.35rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.arrow { width: 14px; height: 14px; fill: none; stroke: var(--coral); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.journey.is-waiting .facts { opacity: 0.5; }
+
+/* The card shows a bottle that drifts or how its journey ended, and playback until all have ended */
+.journey.is-finished .while-drifting, .journey:not(.is-finished) .outlook, .journey.is-over .playback { display: none; }
+
+.outlook { margin-top: 0.85rem; padding-top: 0.8rem; border-top: 1px solid var(--line); font-size: 0.92rem; }
+
+.actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
+.actions .primary { margin-left: auto; }
+
+.button {
+    min-width: 44px;
+    min-height: 40px;
+    padding: 0.45rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fffdf8;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.button:hover { border-color: var(--ink); }
+.button:disabled { opacity: 0.5; cursor: default; }
+.button.primary, .hint .button { border-color: transparent; background: var(--ink); color: #fff; }
+.button.primary:hover, .hint .button:hover:enabled { background: #23434f; }
+.button.icon { display: grid; place-items: center; padding: 0; }
+.button.icon svg { width: 16px; height: 16px; fill: currentColor; }
+.icon-pause, .is-playing .icon-play { display: none; }
+.is-playing .icon-pause { display: inline; }
+
+.notice {
+    position: fixed;
+    top: var(--gap);
+    left: 50%;
+    max-width: calc(100vw - 2 * var(--gap));
+    padding: 0.65rem 1.1rem;
+    border-radius: 12px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 550;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -8px);
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.notice.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+.about-dialog {
+    width: min(34rem, 100vw - 2 * var(--gap));
+    max-height: calc(100dvh - 2 * var(--gap));
+    margin: auto;
+    padding: 1.8rem;
+    border: 0;
+    border-radius: 22px;
+    background: #fffdf8;
+    color: var(--ink);
+}
+
+.about-dialog::backdrop { background: rgba(8, 35, 48, 0.45); }
+.about-dialog form { float: right; margin: -0.6rem -0.6rem 0 0.5rem; }
+.about-dialog h2 { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.01em; }
+.about-dialog h3 { margin-top: 1.2rem; font-size: 1.05rem; font-weight: 650; }
+.about-dialog p { margin-top: 0.5rem; }
+.about-credit { color: var(--muted); font-size: 0.9rem; }
+
+@media (max-width: 760px) {
+    .masthead { max-width: calc(100vw - 2 * var(--gap) - 6.5rem); }
+    .credit { right: auto; left: var(--gap); bottom: 6px; max-width: calc(100vw - 2 * var(--gap)); font-size: 0.62rem; text-align: left; }
+    .hint, .journey { bottom: 3rem; }
+    .hint { font-size: 0.92rem; }
+    .actions { gap: 0.4rem; }
+    .actions .button { padding-inline: 0.7rem; white-space: nowrap; }
+    .has-backing .masthead p:not(.demo) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation: none !important; transition: none !important; }
+    .marker svg { transform: rotate(14deg); }
+}

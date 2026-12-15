@@ -1,0 +1,59 @@
+{
+  "period": {
+    "start": "2024-07-01",
+    "days": 365
+  },
+  "calibration": {
+    "waveShare": 0.4,
+    "eddySpeed": 0.114,
+    "eddyMemory": 1.3
+  },
+  "suggested": {
+    "waveShare": 0.4,
+    "eddySpeed": 0.114,
+    "eddyMemory": 1.3
+  },
+  "tested": {
+    "drifters": 548,
+    "windows": 8634,
+    "scored": 8583
+  },
+  "leads": [
+    {
+      "days": 1,
+      "drifterMovedKm": 17,
+      "errorCurrentsOnlyKm": 11,
+      "errorAllWavesKm": 11,
+      "errorCalibratedKm": 11,
+      "insideHalfOfCompanions": "49%"
+    },
+    {
+      "days": 3,
+      "drifterMovedKm": 44,
+      "errorCurrentsOnlyKm": 25,
+      "errorAllWavesKm": 25,
+      "errorCalibratedKm": 24,
+      "insideHalfOfCompanions": "58%"
+    },
+    {
+      "days": 5,
+      "drifterMovedKm": 68,
+      "errorCurrentsOnlyKm": 36,
+      "errorAllWavesKm": 36,
+      "errorCalibratedKm": 34,
+      "insideHalfOfCompanions": "60%"
+    },
+    {
+      "days": 10,
+      "drifterMovedKm": 119,
+      "errorCurrentsOnlyKm": 62,
+      "errorAllWavesKm": 62,
+      "errorCalibratedKm": 59,
+      "insideHalfOfCompanions": "56%"
+    }
+  ],
+  "waveGainKm": [
+    1.4,
+    4.6
+  ]
+}

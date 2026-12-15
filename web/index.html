@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bottle Drift | Renata Putri Henessa</title>
+    <meta name="description" content="Drop a plastic bottle anywhere in the ocean and follow where real Copernicus Marine currents and waves carry it.">
+    <meta name="author" content="Renata Putri Henessa">
+    <meta property="og:title" content="Bottle Drift">
+    <meta property="og:description" content="Drop a plastic bottle anywhere in the ocean and follow where the water takes it.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#f4f0e7">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-12 0 48 48'><path fill='%23f2553a' d='M9 2h6v5H9z'/><path fill='%230f4d6b' d='M9.5 8h5v4c0 3 5 4.5 5 10v20a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3V22c0-5.5 5-7 5-10z'/><path fill='%23f2553a' d='M4.5 26h15v9h-15z'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bottle-drift.css">
+</head>
+<body>
+    <canvas id="globe" tabindex="0" role="application"
+            aria-label="Globe. Arrow keys turn it, plus and minus zoom, Enter drops a bottle in the centre."></canvas>
+    <div class="crosshair" aria-hidden="true"></div>
+
+    <div data-ui="markers" aria-hidden="true"></div>
+    <template data-ui="markerTemplate">
+        <div class="marker">
+            <svg viewBox="0 0 24 48" width="20" height="40">
+                <path class="bottle-cap" d="M9 2h6v5H9z"/>
+                <path class="bottle-body" d="M9.5 8h5v4c0 3 5 4.5 5 10v20a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3V22c0-5.5 5-7 5-10z"/>
+                <path class="bottle-label" d="M4.5 26h15v9h-15z"/>
+            </svg>
+            <span class="marker-number"></span>
+        </div>
+    </template>
+
+    <header class="masthead">
+        <h1>Bottle Drift</h1>
+        <p>Drop a plastic bottle in the ocean and see where the water takes it.</p>
+        <p class="demo" data-ui="demo" hidden>Demo ocean: these currents are invented, not real data.</p>
+    </header>
+
+    <button class="button about" type="button" data-ui="about">About</button>
+
+    <main>
+        <div class="hint" data-ui="hint">
+            <p data-ui="hintText">Loading the ocean…</p>
+            <button class="button" type="button" data-ui="random" disabled>Surprise me</button>
+        </div>
+
+        <section class="journey" data-ui="journey" aria-label="Your bottles" hidden>
+            <div class="bottles">
+                <div class="chips" data-ui="chips" role="group" aria-label="Show bottle"></div>
+                <p class="add-more" data-ui="addMore"></p>
+            </div>
+            <p class="when" data-ui="when"></p>
+            <h2 data-ui="where"></h2>
+            <dl class="facts">
+                <div>
+                    <dt>Travelled</dt>
+                    <dd data-ui="travelled"></dd>
+                </div>
+                <div class="while-drifting">
+                    <dt>Current</dt>
+                    <dd>
+                        <svg class="arrow" data-ui="currentArrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V2M3.5 6.5 8 2l4.5 4.5"/></svg>
+                        <span data-ui="current" role="text"></span>
+                    </dd>
+                </div>
+                <div class="while-drifting">
+                    <dt>Waves</dt>
+                    <dd>
+                        <svg class="arrow" data-ui="wavesArrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V2M3.5 6.5 8 2l4.5 4.5"/></svg>
+                        <span data-ui="waves" role="text"></span>
+                    </dd>
+                </div>
+            </dl>
+            <p class="outlook" data-ui="outlook"></p>
+            <div class="actions">
+                <button class="button icon playback" type="button" data-ui="play" aria-label="Pause">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path class="icon-play" d="M4 2.5v11l9-5.5z"/><path class="icon-pause" d="M4 2.5h3v11H4zM9 2.5h3v11H9z"/></svg>
+                </button>
+                <button class="button playback" type="button" data-ui="speed" title="Playback speed">1×</button>
+                <button class="button" type="button" data-ui="recentre" hidden>Find bottle</button>
+                <button class="button primary" type="button" data-ui="startOver">Start over</button>
+            </div>
+        </section>
+    </main>
+
+    <p class="notice" data-ui="notice" role="alert"></p>
+    <p class="visually-hidden" data-ui="announcer" role="status"></p>
+
+    <footer class="credit">
+        Generated using E.U. Copernicus Marine Service Information;
+        <a href="https://doi.org/10.48670/mds-00327">10.48670/mds-00327</a>,
+        <a href="https://doi.org/10.48670/moi-00022">10.48670/moi-00022</a>
+    </footer>
+
+    <dialog class="about-dialog" data-ui="aboutDialog" aria-labelledby="about-title">
+        <form method="dialog"><button class="button icon" aria-label="Close">✕</button></form>
+        <h2 id="about-title">How it works</h2>
+        <p>
+            Two things move a floating bottle here: the surface <strong>current</strong>, and the slow push of passing
+            <strong>waves</strong>, known as Stokes drift, mostly in the direction the waves are heading. Both come from Copernicus
+            Marine, the EU's ocean monitoring service, for July 2024 to June 2025. Every simulated hour the bottle moves
+            with the water around it. After June the same year repeats, for up to five years.
+        </p>
+        <p>
+            You can drop up to five bottles. They share one ocean and one date, so a bottle you add later starts on the
+            day shown on the card.
+        </p>
+        <h3>The small dots</h3>
+        <p>
+            No forecast of a single bottle is certain. The dots are 100 more bottles dropped at each spot, each also
+            pushed by random small eddies that the data is too coarse to show. If they stay together, trust the path. If
+            they scatter, the ocean could have taken your bottle almost anywhere.
+        </p>
+        <h3>How accurate it is</h3>
+        <p>
+            It was tested against 548 real ocean buoys. After ten days a typical buoy had moved 119&nbsp;km, and the
+            simulated bottle was 59&nbsp;km away from it. The buoys also showed that adding 40% of the wave push to the
+            current works better than adding all of it, so that is what the bottle feels. Beyond ten days, read the path as
+            one plausible journey.
+        </p>
+        <h3>What is left out</h3>
+        <p>
+            Wind pushing directly on the part of the bottle above the water, sinking, and being washed back out to sea
+            after landing. Currents are five-day averages on a grid of about 28&nbsp;km, so the back and forth of the tide
+            cancels out and narrow bays and straits are approximate.
+        </p>
+        <p class="about-credit">
+            Coastlines and place names: Natural Earth. Built by <a href="https://renatahenessa.com">Renata Putri Henessa</a>.
+        </p>
+    </dialog>
+
+    <!-- onerror also covers a file that main.js imports, which main.js itself could never report -->
+    <script type="module" src="js/main.js"
+            onerror="document.querySelector('[data-ui=hintText]').textContent = 'Sorry, this did not load. Please reload the page.'"></script>
+    <noscript><p class="notice is-visible">This simulator needs JavaScript.</p></noscript>
+</body>
+</html>
